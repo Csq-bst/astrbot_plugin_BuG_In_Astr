@@ -1,6 +1,6 @@
 <div align="center">
 
-# BuG_In_Astr
+# BuG_In_Astr：
 
 _✨ AstrBot 布吉岛（BugLand）Minecraft 服务器数据查询插件 ✨_
 
@@ -34,6 +34,9 @@ git clone https://github.com/Csq-bst/astrbot_plugin_BuG_In_Astr
 - 使用 `/register <游戏ID>` 绑定你的游戏账号
 - 之后可通过 `/bjd` 指令组查询各类数据
 - LLM 工具会在对话中被自动调用，无需手动输入指令
+- 使用自然语言查询时，先发送按字段缩进排版的数据，再由当前角色基于同一次查询结果分析点评
+- `/bjd` 指令只展示数据，不额外调用模型；自然语言工具查询会继续一轮模型生成
+- 嵌套对象和列表会分层展示，保留 API 原始字段名，不推测未提供的数据含义
 
 ### 二、命令一览表
 
@@ -87,3 +90,12 @@ git clone https://github.com/Csq-bst/astrbot_plugin_BuG_In_Astr
 
 - 请先在插件面板配置 `auth_key`
 - 使用前请先通过 `/register` 绑定游戏 ID
+
+## 更新记录
+
+### 本次更新
+
+- 七项 LLM 查询工具先展示格式化数据，再把原始结果回传给模型进行简短分析，避免重复查询 API。
+- 兼容 AstrBot 4.30.0-beta.2 的工具权限包装，确保数据消息先于点评发送。
+- 修复中文指令别名、比赛日期时间包含空格时被截断，以及工具页码默认值缺失。
+- `cache_duration` 目前尚未接入查询逻辑，调整此配置不会生效。
